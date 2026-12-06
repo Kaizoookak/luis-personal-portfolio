@@ -1,0 +1,33 @@
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*.old
+
+# Dependencies
+node_modules/
+vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local WordPress configuration
+wp-config.php
+
+# Backup files
+*.zip
+*.sql
+*.wpress
+
+# Operating system files
+$RECYCLE.BIN/

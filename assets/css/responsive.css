@@ -1,0 +1,263 @@
+
+/* =========================================
+   RESPONSIVE DESIGN
+   LUIS KARL CONSOLACION PORTFOLIO
+========================================= */
+
+/* TABLETS AND SMALL LAPTOPS */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --section-space: 85px;
+    }
+
+    .hero-container {
+        gap: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 49px;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .contact-card {
+        padding: 40px;
+        gap: 30px;
+    }
+
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+    :root {
+        --section-space: 75px;
+    }
+
+    .container {
+        width: min(100% - 36px, var(--container-width));
+    }
+
+    .header-container {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 42px;
+        height: 42px;
+        padding: 9px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--bg-card);
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        border-radius: 5px;
+        background: var(--text-primary);
+    }
+
+    .primary-navigation {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 22px 22px;
+        border-bottom: 1px solid var(--border);
+        background: #0b1728;
+    }
+
+    .primary-navigation.active {
+        display: flex;
+    }
+
+    .primary-navigation > a:not(.header-cta) {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .header-cta {
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 80px 0 100px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .hero-content {
+        max-width: 620px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(43px, 9vw, 62px);
+    }
+
+    .hero-visual {
+        width: min(100%, 560px);
+        margin: 0 auto;
+    }
+
+    .hero-scroll {
+        bottom: 22px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 35px;
+    }
+
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 480px) {
+
+    :root {
+        --section-space: 65px;
+    }
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .site-header {
+        top: 0;
+    }
+
+    .site-logo {
+        font-size: 21px;
+    }
+
+    .hero-section {
+        padding-top: 65px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+        letter-spacing: -2px;
+    }
+
+    .hero-role {
+        font-size: 17px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        padding: 12px 4px;
+    }
+
+    .code-content {
+        padding: 20px 15px;
+        font-size: 10px;
+    }
+
+    .floating-tag {
+        padding: 7px 10px;
+        font-size: 9px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .about-main h3 {
+        font-size: 27px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card > p {
+        min-height: auto;
+    }
+
+    .project-visual {
+        min-height: 185px;
+    }
+
+    .project-details {
+        padding: 20px;
+    }
+
+    .journey-item {
+        gap: 10px;
+        grid-template-columns: 25px 1fr;
+    }
+
+    .journey-content {
+        padding: 18px;
+    }
+
+    .contact-card {
+        padding: 25px 20px;
+    }
+
+    .contact-content h2 {
+        font-size: 31px;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-bottom {
+        gap: 8px;
+    }
+
+}
