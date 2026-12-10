@@ -20,6 +20,8 @@ get_header();
 
     <?php get_template_part('template-parts/sections/journey'); ?>
 
+    <?php get_template_part('template-parts/sections/beyond-code'); ?>
+
     <?php get_template_part('template-parts/sections/contact'); ?>
 
 </main>

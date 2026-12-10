@@ -1,4 +1,5 @@
-﻿<?php
+﻿
+<?php
 /**
  * Load Theme CSS and JavaScript
  *
@@ -13,6 +14,16 @@ function luis_portfolio_enqueue_assets() {
 
     $theme_version = wp_get_theme()->get('Version');
 
+
+    // Google Fonts: Space Grotesk + DM Sans
+    wp_enqueue_style(
+        'luis-portfolio-fonts',
+        'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        array(),
+        null
+    );
+
+
     // Main theme stylesheet
     wp_enqueue_style(
         'luis-portfolio-style',
@@ -25,19 +36,21 @@ function luis_portfolio_enqueue_assets() {
     wp_enqueue_style(
         'luis-portfolio-main',
         get_theme_file_uri('/assets/css/main.css'),
-        array('luis-portfolio-style'),
+        array('luis-portfolio-style', 'luis-portfolio-fonts'),
         file_exists(get_theme_file_path('/assets/css/main.css'))
             ? filemtime(get_theme_file_path('/assets/css/main.css'))
             : $theme_version
     );
 
-    // Responsive CSS
-    wp_enqueue_style(
-        'luis-portfolio-responsive',
-        get_theme_file_uri('/assets/css/responsive.css'),
-        array('luis-portfolio-main'),
-        $theme_version
-    );
+// Responsive CSS
+wp_enqueue_style(
+    'luis-portfolio-responsive',
+    get_theme_file_uri('/assets/css/responsive.css'),
+    array('luis-portfolio-main'),
+    file_exists(get_theme_file_path('/assets/css/responsive.css'))
+        ? filemtime(get_theme_file_path('/assets/css/responsive.css'))
+        : $theme_version
+);
 
     // Animations CSS
     wp_enqueue_style(
@@ -53,6 +66,17 @@ function luis_portfolio_enqueue_assets() {
         get_theme_file_uri('/assets/js/navigation.js'),
         array(),
         $theme_version,
+        true
+    );
+
+    // Main JavaScript (Dark Mode and other interactions)
+    wp_enqueue_script(
+        'luis-portfolio-main-js',
+        get_theme_file_uri('/assets/js/main.js'),
+        array('luis-portfolio-navigation'),
+        file_exists(get_theme_file_path('/assets/js/main.js'))
+            ? filemtime(get_theme_file_path('/assets/js/main.js'))
+            : $theme_version,
         true
     );
 }

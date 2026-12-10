@@ -1,9 +1,19 @@
-﻿<footer class="site-footer">
+﻿
+<footer class="site-footer">
     <div class="container">
 
         <div class="footer-top">
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="site-logo">
-                <span class="logo-bracket">&lt;</span>LK<span class="logo-bracket">/&gt;</span>
+            <a href="<?php echo esc_url(home_url('/')); ?>"
+               class="site-logo"
+               aria-label="Luis Karl Consolacion - Home">
+                <img
+                    src="<?php echo esc_url(get_theme_file_uri('/assets/images/branding/LKC.png')); ?>"
+                    alt="LKC - Luis Karl Consolacion"
+                    class="site-logo-image"
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                >
             </a>
 
             <p class="footer-message">

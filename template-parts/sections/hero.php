@@ -1,4 +1,5 @@
-﻿<section class="hero-section" id="home">
+﻿
+<section class="hero-section" id="home">
     <div class="container hero-container">
 
         <div class="hero-content">

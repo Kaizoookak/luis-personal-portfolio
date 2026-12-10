@@ -1,8 +1,24 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('portfolio-theme');
+                document.documentElement.setAttribute(
+                    'data-theme',
+                    savedTheme === 'light' ? 'light' : 'dark'
+                );
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
     <?php wp_head(); ?>
 </head>
 
@@ -12,8 +28,20 @@
 <header class="site-header">
     <div class="container header-container">
 
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="site-logo">
-            <span class="logo-bracket">&lt;</span>LK<span class="logo-bracket">/&gt;</span>
+        <!-- LKC BRAND LOGO -->
+        <a href="<?php echo esc_url(home_url('/')); ?>"
+           class="site-logo"
+           aria-label="Luis Karl Consolacion - Home">
+
+            <img
+                src="<?php echo esc_url(get_theme_file_uri('/assets/images/branding/LKC.png')); ?>"
+                alt="LKC - Luis Karl Consolacion"
+                class="site-logo-image"
+                width="64"
+                height="64"
+                fetchpriority="high"
+            >
+
         </a>
 
         <button class="menu-toggle" aria-label="Toggle navigation"
@@ -29,6 +57,16 @@
             <a href="<?php echo esc_url(home_url('/#skills')); ?>">Skills</a>
             <a href="<?php echo esc_url(home_url('/#projects')); ?>">Projects</a>
             <a href="<?php echo esc_url(home_url('/#contact')); ?>">Contact</a>
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Switch to light mode"
+                title="Switch to light mode"
+            >
+                <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+            </button>
 
             <a href="<?php echo esc_url(home_url('/#contact')); ?>" class="header-cta">
                 Let's Talk <span>↗</span>
