@@ -1,4 +1,4 @@
-
+﻿
 /* =========================================
    LUIS KARL CONSOLACION - PERSONAL PORTFOLIO
    MODERN TECH DESIGN SYSTEM
@@ -338,7 +338,7 @@ img {
     color: var(--accent-light);
 }
 
-/* HERO CODE WINDOW */
+/* HERO VISUAL BASE */
 
 .hero-visual {
     position: relative;
@@ -353,129 +353,6 @@ img {
     filter: blur(90px);
     pointer-events: none;
 }
-
-.code-window {
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-    border: 1px solid rgba(105, 161, 230, 0.22);
-    border-radius: 17px;
-    background: rgba(12, 26, 44, 0.96);
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
-    transform: rotate(1deg);
-}
-
-.code-window-header,
-.code-window-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 19px;
-    background: rgba(255, 255, 255, 0.025);
-    color: var(--text-muted);
-    font-size: 10px;
-}
-
-.code-window-header {
-    border-bottom: 1px solid var(--border);
-}
-
-.window-dots {
-    display: flex;
-    gap: 6px;
-}
-
-.window-dots span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #718198;
-}
-
-.window-dots span:first-child {
-    background: #ff6877;
-}
-
-.window-dots span:nth-child(2) {
-    background: #f4c45c;
-}
-
-.window-dots span:nth-child(3) {
-    background: #45d69b;
-}
-
-.code-content {
-    padding: 29px 25px;
-    overflow-x: auto;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    line-height: 2.3;
-    color: #d8e5f7;
-}
-
-.code-content p {
-    white-space: nowrap;
-}
-
-.code-indent {
-    padding-left: 22px;
-}
-
-.code-indent-2 {
-    padding-left: 44px;
-}
-
-.code-purple {
-    color: #c39bff;
-}
-
-.code-green {
-    color: #82dbad;
-}
-
-.code-blue {
-    color: #76b9ff;
-}
-
-.code-comment {
-    margin-top: 13px;
-    color: #718ca8;
-}
-
-.code-window-footer > span:first-child {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.floating-tag {
-    position: absolute;
-    z-index: 2;
-    padding: 10px 15px;
-    border: 1px solid rgba(105, 161, 230, 0.25);
-    border-radius: 9px;
-    background: #12253c;
-    color: var(--accent-light);
-    font-family: Consolas, monospace;
-    font-size: 11px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-}
-
-.tag-one {
-    top: 0;
-    right: 0;
-}
-
-.tag-two {
-    bottom: 15px;
-    left: 0;
-}
-
-.tag-three {
-    right: 0;
-    bottom: 0;
-}
-
 .hero-scroll {
     position: absolute;
     bottom: 28px;
@@ -1217,45 +1094,6 @@ html[data-theme="light"] .hero-section {
 
 html[data-theme="light"] .hero-status {
     background: rgba(255, 255, 255, 0.8);
-}
-
-/* LIGHT MODE CODE WINDOW */
-html[data-theme="light"] .code-window {
-    background: #ffffff;
-    border-color: rgba(37, 99, 235, 0.18);
-    box-shadow: 0 25px 70px rgba(15, 23, 42, 0.10);
-}
-
-html[data-theme="light"] .code-window-header,
-html[data-theme="light"] .code-window-footer {
-    background: #f1f5f9;
-}
-
-html[data-theme="light"] .code-content {
-    color: #334155;
-}
-
-html[data-theme="light"] .code-comment {
-    color: #64748b;
-}
-
-html[data-theme="light"] .code-purple {
-    color: #9333ea;
-}
-
-html[data-theme="light"] .code-green {
-    color: #15803d;
-}
-
-html[data-theme="light"] .code-blue {
-    color: #2563eb;
-}
-
-html[data-theme="light"] .floating-tag {
-    background: #ffffff;
-    border-color: var(--border);
-    color: var(--accent);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
 }
 
 /* LIGHT MODE CARDS */
@@ -2534,5 +2372,191 @@ html[data-theme="light"] .graphic-preview-item {
     .beyond-modal-nav {
         transition: none !important;
     }
+}
+
+
+/* =========================================
+   HERO PROFESSIONAL PORTRAIT
+========================================= */
+
+.hero-portrait-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 570px;
+    isolation: isolate;
+}
+
+.hero-portrait-visual .hero-glow {
+    inset: 15%;
+    z-index: -2;
+    background: radial-gradient(
+        circle,
+        rgba(57, 135, 255, 0.30),
+        rgba(57, 135, 255, 0.08) 48%,
+        transparent 72%
+    );
+    filter: blur(65px);
+}
+
+.hero-portrait-frame {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 390px);
+    padding: 7px;
+    border-radius: 190px 190px 32px 32px;
+    background: linear-gradient(
+        145deg,
+        rgba(104, 167, 255, 0.95),
+        rgba(57, 135, 255, 0.12) 48%,
+        rgba(104, 167, 255, 0.65)
+    );
+    box-shadow:
+        0 25px 75px rgba(0, 0, 0, 0.25),
+        0 0 45px rgba(57, 135, 255, 0.16);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.portrait-image-wrap {
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 184px 184px 27px 27px;
+    background: var(--bg-secondary);
+}
+
+.hero-portrait-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    transition: transform 0.65s ease;
+}
+
+.hero-portrait-visual:hover .hero-portrait-frame {
+    transform: translateY(-7px) rotate(-1deg);
+    box-shadow:
+        0 32px 85px rgba(0, 0, 0, 0.30),
+        0 0 60px rgba(57, 135, 255, 0.28);
+}
+
+.hero-portrait-visual:hover .hero-portrait-image {
+    transform: scale(1.035);
+}
+
+.portrait-accent {
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 184px 184px 25px 25px;
+    pointer-events: none;
+}
+
+.portrait-orbit {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(104, 167, 255, 0.20);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.portrait-orbit-one {
+    width: 470px;
+    height: 470px;
+}
+
+.portrait-orbit-two {
+    width: 540px;
+    height: 540px;
+    border-style: dashed;
+    opacity: 0.5;
+}
+
+.portrait-caption {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 55px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--bg-card);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.portrait-caption-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #45d69b;
+    box-shadow: 0 0 12px rgba(69, 214, 155, 0.6);
+}
+
+.portrait-caption strong,
+.portrait-caption span {
+    display: block;
+}
+
+.portrait-caption strong {
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+.portrait-caption div > span {
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.portrait-tech-tag {
+    position: absolute;
+    z-index: 2;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+}
+
+.portrait-tech-tag span {
+    margin-right: 5px;
+    color: var(--accent-light);
+}
+
+.portrait-tech-one {
+    top: 80px;
+    left: -5px;
+}
+
+.portrait-tech-two {
+    right: -5px;
+    top: 145px;
+}
+
+/* LIGHT MODE PORTRAIT */
+
+html[data-theme="light"] .hero-portrait-frame {
+    box-shadow:
+        0 25px 70px rgba(37, 99, 235, 0.12),
+        0 0 45px rgba(57, 135, 255, 0.12);
+}
+
+html[data-theme="light"] .portrait-caption,
+html[data-theme="light"] .portrait-tech-tag {
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.10);
+}
+
+html[data-theme="light"] .portrait-orbit {
+    border-color: rgba(37, 99, 235, 0.20);
 }
 

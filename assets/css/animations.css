@@ -52,22 +52,8 @@
     animation-delay: 0.4s;
 }
 
-.hero-visual {
+.hero-portrait-visual {
     animation: fadeUp 0.9s ease both;
-}
-
-.tag-one {
-    animation: floating 4s ease-in-out infinite;
-}
-
-.tag-two {
-    animation: floating 4.5s ease-in-out infinite;
-    animation-delay: 0.5s;
-}
-
-.tag-three {
-    animation: floating 3.5s ease-in-out infinite;
-    animation-delay: 1s;
 }
 
 .hero-status {
@@ -91,5 +77,83 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   HERO PORTRAIT ANIMATIONS
+========================================= */
+
+@keyframes portraitFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes portraitOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes portraitGlow {
+    0%, 100% {
+        opacity: 0.65;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.hero-portrait-frame {
+    animation: portraitFloat 5s ease-in-out infinite;
+}
+
+.hero-portrait-visual:hover .hero-portrait-frame {
+    animation-play-state: paused;
+}
+
+.portrait-orbit-one {
+    animation: portraitOrbit 35s linear infinite;
+}
+
+.portrait-orbit-two {
+    animation: portraitOrbit 50s linear infinite reverse;
+}
+
+.hero-portrait-visual .hero-glow {
+    animation: portraitGlow 5s ease-in-out infinite;
+}
+
+.portrait-tech-one {
+    animation: floating 4.5s ease-in-out infinite;
+}
+
+.portrait-tech-two {
+    animation: floating 5s ease-in-out infinite;
+    animation-delay: 0.7s;
+}
+
+.portrait-caption {
+    animation: fadeUp 1s ease 0.35s both;
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-portrait-frame,
+    .portrait-orbit-one,
+    .portrait-orbit-two,
+    .hero-portrait-visual .hero-glow,
+    .portrait-tech-one,
+    .portrait-tech-two,
+    .portrait-caption {
+        animation: none !important;
     }
 }

@@ -1,4 +1,4 @@
-
+﻿
 /* =========================================
    RESPONSIVE DESIGN
    LUIS KARL CONSOLACION PORTFOLIO
@@ -254,17 +254,7 @@
         padding: 12px 4px;
     }
 
-    .code-content {
-        padding: 20px 15px;
-        font-size: 10px;
-    }
-
-    .floating-tag {
-        padding: 7px 10px;
-        font-size: 9px;
-    }
-
-    /* SECTION HEADINGS */
+/* SECTION HEADINGS */
 
     .section-heading {
         margin-bottom: 35px;
@@ -798,6 +788,123 @@
     .beyond-modal-details,
     .beyond-modal-visual {
         transition: none !important;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE HERO PORTRAIT
+========================================= */
+
+@media (max-width: 1024px) {
+    .hero-portrait-visual {
+        width: min(100%, 560px);
+        min-height: 540px;
+        margin: 0 auto;
+    }
+
+    .hero-portrait-frame {
+        width: min(75%, 370px);
+    }
+
+    .portrait-caption {
+        right: 2%;
+        bottom: 45px;
+    }
+
+    .portrait-tech-one {
+        left: 2%;
+    }
+
+    .portrait-tech-two {
+        right: 2%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-portrait-visual {
+        min-height: 500px;
+        padding: 20px 10px;
+    }
+
+    .hero-portrait-frame {
+        width: min(75%, 350px);
+    }
+
+    .portrait-orbit-one {
+        width: 410px;
+        height: 410px;
+    }
+
+    .portrait-orbit-two {
+        width: 470px;
+        height: 470px;
+    }
+
+    .portrait-caption {
+        right: 0;
+        bottom: 25px;
+    }
+
+    .portrait-tech-one {
+        top: 65px;
+        left: 0;
+    }
+
+    .portrait-tech-two {
+        top: 125px;
+        right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-portrait-visual {
+        min-height: 430px;
+        padding: 15px 4px;
+    }
+
+    .hero-portrait-frame {
+        width: min(76%, 300px);
+    }
+
+    .portrait-orbit-one {
+        width: 330px;
+        height: 330px;
+    }
+
+    .portrait-orbit-two {
+        width: 380px;
+        height: 380px;
+    }
+
+    .portrait-caption {
+        right: 0;
+        bottom: 12px;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .portrait-caption strong {
+        font-size: 10px;
+    }
+
+    .portrait-caption div > span {
+        font-size: 8px;
+    }
+
+    .portrait-tech-tag {
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+
+    .portrait-tech-one {
+        top: 35px;
+        left: 0;
+    }
+
+    .portrait-tech-two {
+        top: 90px;
+        right: 0;
     }
 }
 
