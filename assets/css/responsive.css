@@ -1,4 +1,4 @@
-﻿
+
 /* =========================================
    RESPONSIVE DESIGN
    LUIS KARL CONSOLACION PORTFOLIO
@@ -288,17 +288,6 @@
 
     .project-details {
         padding: 20px;
-    }
-
-    /* JOURNEY */
-
-    .journey-item {
-        gap: 10px;
-        grid-template-columns: 25px 1fr;
-    }
-
-    .journey-content {
-        padding: 18px;
     }
 
     /* CONTACT CARDS - MOBILE */

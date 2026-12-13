@@ -1,4 +1,4 @@
-﻿
+
 /* =========================================
    LUIS KARL CONSOLACION - PERSONAL PORTFOLIO
    MODERN TECH DESIGN SYSTEM
@@ -689,79 +689,6 @@ img {
 .project-link:hover {
     color: white;
 }
-
-/* JOURNEY */
-
-.journey-timeline {
-    position: relative;
-    max-width: 800px;
-    margin-left: 8px;
-}
-
-.journey-timeline::before {
-    position: absolute;
-    top: 8px;
-    bottom: 15px;
-    left: 7px;
-    width: 1px;
-    background: linear-gradient(var(--accent), rgba(57, 135, 255, 0.08));
-    content: "";
-}
-
-.journey-item {
-    position: relative;
-    display: grid;
-    grid-template-columns: 35px 1fr;
-    gap: 20px;
-    padding-bottom: 42px;
-}
-
-.journey-marker {
-    position: relative;
-    z-index: 1;
-    width: 15px;
-    height: 15px;
-    margin-top: 5px;
-    border: 3px solid var(--accent);
-    border-radius: 50%;
-    background: var(--bg-primary);
-    box-shadow: 0 0 15px var(--accent-glow);
-}
-
-.journey-content {
-    padding: 23px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--bg-card);
-}
-
-.journey-period {
-    color: var(--accent-light);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.journey-content h3 {
-    margin: 10px 0;
-    font-size: 18px;
-}
-
-.journey-content p {
-    color: var(--text-secondary);
-    font-size: 13px;
-}
-
-.journey-current-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 17px;
-    color: #81d6ae;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
 
 /* =========================================
    CONTACT SECTION
@@ -1636,121 +1563,6 @@ html[data-theme="light"] .graphic-preview-item {
 }
 
 /* =========================================
-   MY JOURNEY - REFINED PORTRAIT LAYOUT
-========================================= */
-
-.journey-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
-    align-items: start;
-    gap: 45px;
-}
-
-.journey-timeline {
-    min-width: 0;
-}
-
-.journey-portrait {
-    position: relative;
-    width: 100%;
-    max-width: 340px;
-    margin: 10px auto 0;
-}
-
-.journey-portrait-frame {
-    position: relative;
-    overflow: hidden;
-    border-radius: 18px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-card);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.16);
-}
-
-.journey-profile-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center 20%;
-    transition: transform 0.4s ease;
-}
-
-.journey-portrait-frame:hover .journey-profile-image {
-    transform: scale(1.025);
-}
-
-.journey-portrait-caption {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 14px;
-    padding: 12px 4px;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    border-top: 1px solid var(--border-color);
-}
-
-.journey-portrait-caption .status-dot {
-    flex: 0 0 9px;
-}
-
-.journey-portrait-caption strong {
-    display: block;
-    color: var(--text-primary);
-    font-family: var(--font-heading);
-    font-size: 0.95rem;
-}
-
-.journey-portrait-caption p {
-    margin: 4px 0 0;
-    color: var(--text-secondary);
-    font-size: 0.82rem;
-}
-
-/* TABLET */
-
-@media (max-width: 1024px) {
-    .journey-layout {
-        grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
-        gap: 30px;
-    }
-
-    .journey-portrait {
-        max-width: 300px;
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-    .journey-layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .journey-portrait {
-        max-width: 320px;
-        margin: 0 auto;
-    }
-
-    .journey-profile-image {
-        aspect-ratio: 4 / 5;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .journey-profile-image {
-        transition: none;
-    }
-
-    .journey-portrait-frame:hover .journey-profile-image {
-        transform: none;
-    }
-}
-
-/* =========================================
    LKC BRAND LOGO
 ========================================= */
 
@@ -2560,3 +2372,492 @@ html[data-theme="light"] .portrait-orbit {
     border-color: rgba(37, 99, 235, 0.20);
 }
 
+
+/* =========================================
+   MY JOURNEY - INTERACTIVE STORY TIMELINE
+========================================= */
+
+.journey-heading {
+    max-width: 760px;
+}
+
+.journey-heading > p {
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.journey-intro {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto 55px;
+    padding: 25px 30px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background: var(--bg-card);
+}
+
+.journey-intro-label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--accent-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.journey-intro p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.journey-experience {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 72px;
+}
+
+.journey-progress {
+    position: absolute;
+    top: 17px;
+    bottom: 30px;
+    left: 20px;
+    width: 2px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--border);
+}
+
+.journey-progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        to bottom,
+        var(--accent),
+        var(--accent-light),
+        rgba(57, 135, 255, 0.25)
+    );
+    transform: scaleY(var(--journey-progress, 0.12));
+    transform-origin: top;
+    transition: transform 0.7s ease;
+}
+
+.journey-chapter {
+    position: relative;
+    margin-bottom: 22px;
+    animation: journeyChapterReveal 0.65s ease both;
+}
+
+.journey-chapter:nth-child(2) { animation-delay: 0.06s; }
+.journey-chapter:nth-child(3) { animation-delay: 0.12s; }
+.journey-chapter:nth-child(4) { animation-delay: 0.18s; }
+.journey-chapter:nth-child(5) { animation-delay: 0.24s; }
+.journey-chapter:nth-child(6) { animation-delay: 0.30s; }
+
+.journey-chapter-number {
+    position: absolute;
+    top: 25px;
+    left: -72px;
+    width: 42px;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.journey-chapter-marker {
+    position: absolute;
+    z-index: 2;
+    top: 28px;
+    left: -58px;
+    display: grid;
+    width: 14px;
+    height: 14px;
+    place-items: center;
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+    background: var(--bg-primary);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.journey-chapter-marker span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background 0.3s ease;
+}
+
+.journey-chapter-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    transition:
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.journey-chapter-card:hover {
+    border-color: rgba(57, 135, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.journey-chapter.is-active .journey-chapter-card {
+    border-color: rgba(57, 135, 255, 0.48);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+}
+
+.journey-chapter.is-active .journey-chapter-marker {
+    border-color: var(--accent-light);
+    box-shadow: 0 0 0 5px var(--accent-glow), 0 0 16px var(--accent-glow);
+}
+
+.journey-chapter.is-active .journey-chapter-marker span {
+    background: var(--accent-light);
+}
+
+.journey-chapter-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 100px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 25px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.journey-chapter-toggle:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: -4px;
+    border-radius: var(--radius-md);
+}
+
+.journey-chapter-heading {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.journey-period {
+    color: var(--accent-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.journey-chapter-title {
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.journey-chapter-summary {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.journey-toggle-icon {
+    display: grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--accent-light);
+    font-size: 20px;
+    line-height: 1;
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.journey-chapter.is-active .journey-toggle-icon {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+}
+
+.journey-chapter-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+}
+
+.journey-chapter-panel[hidden] {
+    display: none;
+}
+
+.journey-chapter.is-active .journey-chapter-panel:not([hidden]) {
+    grid-template-rows: 1fr;
+}
+
+.journey-chapter-details {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 25px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.journey-chapter.is-active .journey-chapter-details {
+    padding-bottom: 25px;
+}
+
+.journey-chapter-details > p {
+    margin: 0 0 14px;
+}
+
+.journey-takeaway {
+    display: block;
+    margin-top: 20px;
+    padding: 13px 16px;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    background: var(--accent-glow);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.journey-project-list {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.journey-project-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+}
+
+.journey-project-index {
+    flex: 0 0 30px;
+    color: var(--accent-light);
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.journey-project-entry h4 {
+    margin: 0 0 5px;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.journey-project-entry p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.journey-current-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 25px 20px;
+    color: #81d6ae;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.journey-current-label .status-dot {
+    width: 7px;
+    height: 7px;
+}
+
+.journey-footer-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 48px auto 0;
+    text-align: center;
+}
+
+.journey-footer-note p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-style: italic;
+}
+
+.journey-footer-line {
+    width: 45px;
+    height: 1px;
+    background: var(--border);
+}
+
+@keyframes journeyChapterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html[data-theme="light"] .journey-chapter-card {
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.035);
+}
+
+html[data-theme="light"] .journey-chapter.is-active .journey-chapter-card {
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.08);
+}
+
+@media (max-width: 768px) {
+    .journey-intro {
+        margin-bottom: 38px;
+        padding: 20px;
+    }
+
+    .journey-experience {
+        padding-left: 48px;
+    }
+
+    .journey-progress {
+        left: 13px;
+    }
+
+    .journey-chapter-number {
+        left: -49px;
+        width: 30px;
+        font-size: 10px;
+    }
+
+    .journey-chapter-marker {
+        left: -42px;
+        width: 12px;
+        height: 12px;
+    }
+
+    .journey-chapter-toggle {
+        min-height: 90px;
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .journey-chapter-title {
+        font-size: 16px;
+    }
+
+    .journey-chapter-summary {
+        font-size: 11px;
+    }
+
+    .journey-chapter-details {
+        padding-right: 18px;
+        padding-left: 18px;
+        font-size: 12px;
+    }
+
+    .journey-chapter.is-active .journey-chapter-details {
+        padding-bottom: 20px;
+    }
+
+    .journey-current-label {
+        margin-left: 18px;
+    }
+
+    .journey-footer-note {
+        gap: 10px;
+        margin-top: 35px;
+    }
+
+    .journey-footer-line {
+        width: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .journey-experience {
+        padding-left: 38px;
+    }
+
+    .journey-progress {
+        left: 10px;
+    }
+
+    .journey-chapter-number {
+        left: -40px;
+        width: 25px;
+        font-size: 9px;
+    }
+
+    .journey-chapter-marker {
+        left: -34px;
+    }
+
+    .journey-chapter-toggle {
+        padding: 16px 14px;
+    }
+
+    .journey-chapter-title {
+        font-size: 15px;
+    }
+
+    .journey-toggle-icon {
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .journey-project-entry {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .journey-footer-note p {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .journey-chapter,
+    .journey-chapter-card,
+    .journey-chapter-marker,
+    .journey-chapter-marker span,
+    .journey-toggle-icon,
+    .journey-progress-fill,
+    .journey-chapter-panel {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .journey-chapter-card:hover {
+        transform: none;
+    }
+}

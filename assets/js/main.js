@@ -453,3 +453,110 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+
+// =========================================
+// MY JOURNEY - INTERACTIVE CHAPTERS
+// =========================================
+
+document.addEventListener('DOMContentLoaded', function () {
+    const experience = document.querySelector('[data-journey-experience]');
+
+    if (!experience) return;
+
+    const chapters = Array.from(
+        experience.querySelectorAll('[data-journey-chapter]')
+    );
+
+    const progressFill = experience.querySelector('.journey-progress-fill');
+
+    if (!chapters.length) return;
+
+    function updateProgress(activeIndex) {
+        if (!progressFill) return;
+
+        const progress = chapters.length > 1
+            ? activeIndex / (chapters.length - 1)
+            : 1;
+
+        experience.style.setProperty(
+            '--journey-progress',
+            Math.max(0.12, progress).toString()
+        );
+    }
+
+    function activateChapter(activeChapter, moveFocus) {
+        const activeIndex = chapters.indexOf(activeChapter);
+
+        if (activeIndex < 0) return;
+
+        chapters.forEach(function (chapter) {
+            const button = chapter.querySelector('.journey-chapter-toggle');
+            const panel = chapter.querySelector('.journey-chapter-panel');
+            const icon = chapter.querySelector('.journey-toggle-icon');
+
+            if (!button || !panel) return;
+
+            const isActive = chapter === activeChapter;
+
+            chapter.classList.toggle('is-active', isActive);
+            button.setAttribute('aria-expanded', String(isActive));
+            panel.hidden = !isActive;
+
+            if (icon) {
+                icon.textContent = isActive ? '-' : '+';
+            }
+
+            if (isActive) {
+                chapter.setAttribute('aria-current', 'step');
+            } else {
+                chapter.removeAttribute('aria-current');
+            }
+
+            if (moveFocus && isActive) {
+                button.focus();
+            }
+        });
+
+        updateProgress(activeIndex);
+    }
+
+    chapters.forEach(function (chapter, index) {
+        const button = chapter.querySelector('.journey-chapter-toggle');
+
+        if (!button) return;
+
+        button.addEventListener('click', function () {
+            if (chapter.classList.contains('is-active')) return;
+
+            activateChapter(chapter, false);
+        });
+
+        button.addEventListener('keydown', function (event) {
+            let targetIndex = null;
+
+            if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+                targetIndex = Math.min(index + 1, chapters.length - 1);
+            } else if (
+                event.key === 'ArrowUp' ||
+                event.key === 'ArrowLeft'
+            ) {
+                targetIndex = Math.max(index - 1, 0);
+            } else if (event.key === 'Home') {
+                targetIndex = 0;
+            } else if (event.key === 'End') {
+                targetIndex = chapters.length - 1;
+            }
+
+            if (targetIndex === null) return;
+
+            event.preventDefault();
+            activateChapter(chapters[targetIndex], true);
+        });
+    });
+
+    const initialChapter = chapters.find(function (chapter) {
+        return chapter.classList.contains('is-active');
+    }) || chapters[0];
+
+    activateChapter(initialChapter, false);
+});
