@@ -1,4 +1,4 @@
-﻿<section class="journey-section section-padding" id="journey">
+<section class="journey-section section-padding" id="journey">
     <div class="container">
 
         <div class="section-heading journey-heading">

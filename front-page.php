@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Front Page Template
  *
@@ -16,7 +16,11 @@ get_header();
 
     <?php get_template_part('template-parts/sections/skills'); ?>
 
+    <?php get_template_part('template-parts/sections/what-i-bring'); ?>
+
     <?php get_template_part('template-parts/sections/projects'); ?>
+
+    <?php get_template_part('template-parts/sections/development-process'); ?>
 
     <?php get_template_part('template-parts/sections/journey'); ?>
 
@@ -27,3 +31,5 @@ get_header();
 </main>
 
 <?php get_footer(); ?>
+
+

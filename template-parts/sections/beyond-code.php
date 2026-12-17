@@ -34,10 +34,10 @@ $story_collections = [
         'title' => 'Learning Through Hands-On Practice',
         'description' => 'Every laboratory session and classroom activity is an opportunity to turn lessons into practical experience. Working through tasks, solving problems, and completing assignments help build the patience and consistency needed to keep learning.',
         'takeaway' => 'Progress comes from practicing, making mistakes, and continuing to learn.',
-        'featured' => 'comlab training.jpg',
+        'featured' => 'comlab training.webp',
         'photos' => [
             [
-                'image' => 'comlab training.jpg',
+                'image' => 'comlab training.webp',
                 'alt' => 'Computer laboratory learning experience',
                 'caption' => 'Learning in the computer laboratory',
             ],
@@ -55,10 +55,10 @@ $story_collections = [
         'title' => 'Creativity Has a Place in Technology',
         'description' => 'Technology is not only about writing code. Creative activities have helped me appreciate visual communication, thoughtful design, and the value of expressing ideas through different forms of work.',
         'takeaway' => 'Creativity and technical thinking can work together to communicate ideas more effectively.',
-        'featured' => 'arts.jpg',
+        'featured' => 'arts.webp',
         'photos' => [
             [
-                'image' => 'arts.jpg',
+                'image' => 'arts.webp',
                 'alt' => 'Creative artwork and design activity',
                 'caption' => 'Creative expression beyond the screen',
             ],
@@ -71,10 +71,10 @@ $story_collections = [
         'title' => 'Discipline, Leadership & Service',
         'description' => 'My experiences in the ROTC program became an important part of my growth outside the classroom. Through training, shared activities, and recognition, I learned to appreciate discipline, commitment, teamwork, and responsibility. These moments remind me that personal growth also happens through service and experiences with others.',
         'takeaway' => 'Discipline, teamwork, and responsibility are built through consistent effort and shared experiences.',
-        'featured' => 'rotc awardess.jpg',
+        'featured' => 'rotc awardess.webp',
         'photos' => [
             [
-                'image' => 'rotc awardess.jpg',
+                'image' => 'rotc awardess.webp',
                 'alt' => 'ROTC recognition and awarding experience',
                 'caption' => 'A moment of recognition',
             ],
@@ -84,7 +84,7 @@ $story_collections = [
                 'caption' => 'Learning focus through training',
             ],
             [
-                'image' => 'rotc grad pic.jpg',
+                'image' => 'rotc grad pic.webp',
                 'alt' => 'ROTC graduation experience',
                 'caption' => 'Growing through shared experiences',
             ],
@@ -320,3 +320,4 @@ $story_data_json = wp_json_encode(
     </div>
 
 </section>
+

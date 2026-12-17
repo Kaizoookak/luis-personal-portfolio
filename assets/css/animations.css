@@ -157,3 +157,157 @@
         animation: none !important;
     }
 }
+
+/* =========================================
+   ABOUT SECTION - SCROLL REVEAL
+========================================= */
+
+.about-section .about-main,
+.about-section .about-info-card {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about-section.is-visible .about-main {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about-section.is-visible .about-info-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about-section.is-visible .about-info-card:nth-child(1) {
+    transition-delay: 0.12s;
+}
+
+.about-section.is-visible .about-info-card:nth-child(2) {
+    transition-delay: 0.24s;
+}
+
+.about-section.is-visible .about-info-card:nth-child(3) {
+    transition-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-section .about-main,
+    .about-section .about-info-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .about-section .about-info-card::before {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   WHAT I BRING — STAGGERED SCROLL REVEAL
+========================================= */
+
+.capabilities-section .section-heading,
+.capabilities-section .capability-card,
+.capabilities-section .capabilities-note {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.capabilities-section.is-visible .section-heading {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.capabilities-section.is-visible .capability-card,
+.capabilities-section.is-visible .capabilities-note {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.capabilities-section.is-visible .capability-card:nth-child(1) {
+    transition-delay: 0.12s;
+}
+
+.capabilities-section.is-visible .capability-card:nth-child(2) {
+    transition-delay: 0.22s;
+}
+
+.capabilities-section.is-visible .capability-card:nth-child(3) {
+    transition-delay: 0.32s;
+}
+
+.capabilities-section.is-visible .capability-card:nth-child(4) {
+    transition-delay: 0.42s;
+}
+
+.capabilities-section.is-visible .capabilities-note {
+    transition-delay: 0.52s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .capabilities-section .section-heading,
+    .capabilities-section .capability-card,
+    .capabilities-section .capabilities-note {
+        opacity: 1;
+        transform: none;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   MY DEVELOPMENT PROCESS — SCROLL REVEAL
+========================================= */
+
+.development-process-section .section-heading,
+.process-step {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+}
+
+.development-process-section.is-visible .section-heading,
+.development-process-section.is-visible .process-step {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.development-process-section.is-visible .process-step:nth-child(1) {
+    transition-delay: 0.10s;
+}
+
+.development-process-section.is-visible .process-step:nth-child(2) {
+    transition-delay: 0.20s;
+}
+
+.development-process-section.is-visible .process-step:nth-child(3) {
+    transition-delay: 0.30s;
+}
+
+.development-process-section.is-visible .process-step:nth-child(4) {
+    transition-delay: 0.40s;
+}
+
+.development-process-section.is-visible .process-step:nth-child(5) {
+    transition-delay: 0.50s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .development-process-section .section-heading,
+    .process-step {
+        opacity: 1;
+        transform: none;
+        transition: none !important;
+    }
+}
+

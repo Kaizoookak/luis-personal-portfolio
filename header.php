@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -11,10 +11,10 @@
                 const savedTheme = localStorage.getItem('portfolio-theme');
                 document.documentElement.setAttribute(
                     'data-theme',
-                    savedTheme === 'light' ? 'light' : 'dark'
+                    savedTheme === 'dark' ? 'dark' : 'light'
                 );
             } catch (error) {
-                document.documentElement.setAttribute('data-theme', 'dark');
+                document.documentElement.setAttribute('data-theme', 'light');
             }
         })();
     </script>
@@ -34,7 +34,7 @@
            aria-label="Luis Karl Consolacion - Home">
 
             <img
-                src="<?php echo esc_url(get_theme_file_uri('/assets/images/branding/LKC.png')); ?>"
+                src="<?php echo esc_url(get_theme_file_uri('/assets/images/branding/LKC.webp')); ?>"
                 alt="LKC - Luis Karl Consolacion"
                 class="site-logo-image"
                 width="64"
@@ -65,11 +65,11 @@
                 aria-label="Switch to light mode"
                 title="Switch to light mode"
             >
-                <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+                <span class="theme-toggle-icon" aria-hidden="true">?</span>
             </button>
 
             <a href="<?php echo esc_url(home_url('/#contact')); ?>" class="header-cta">
-                Let's Talk <span>↗</span>
+                Let's Talk <span>&#8599;</span>
             </a>
         </nav>
 

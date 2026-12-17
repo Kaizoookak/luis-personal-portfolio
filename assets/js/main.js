@@ -42,15 +42,15 @@ document.addEventListener('DOMContentLoaded', function () {
         updateThemeButton(theme);
     }
 
-    let savedTheme = 'dark';
+    let savedTheme = 'light';
 
     try {
-        savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+        savedTheme = localStorage.getItem('portfolio-theme') || 'light';
     } catch (error) {
-        savedTheme = 'dark';
+        savedTheme = 'light';
     }
 
-    applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
 
     themeToggle.addEventListener('click', function () {
         const currentTheme =
@@ -560,3 +560,90 @@ document.addEventListener('DOMContentLoaded', function () {
 
     activateChapter(initialChapter, false);
 });
+
+/* =========================================
+   ABOUT SECTION - SCROLL REVEAL OBSERVER
+========================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+    const aboutSection = document.querySelector('.about-section');
+
+    if (!aboutSection) return;
+
+    if (!('IntersectionObserver' in window)) {
+        aboutSection.classList.add('is-visible');
+        return;
+    }
+
+    const aboutObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                aboutSection.classList.add('is-visible');
+                observer.unobserve(aboutSection);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    aboutObserver.observe(aboutSection);
+});
+
+
+/* =========================================
+   WHAT I BRING — SCROLL REVEAL OBSERVER
+========================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+    const capabilitiesSection = document.querySelector('.capabilities-section');
+
+    if (!capabilitiesSection) return;
+
+    if (!('IntersectionObserver' in window)) {
+        capabilitiesSection.classList.add('is-visible');
+        return;
+    }
+
+    const capabilitiesObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                capabilitiesSection.classList.add('is-visible');
+                observer.unobserve(capabilitiesSection);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    capabilitiesObserver.observe(capabilitiesSection);
+});
+
+
+/* =========================================
+   DEVELOPMENT PROCESS — SCROLL REVEAL
+========================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+    const processSection = document.querySelector('.development-process-section');
+
+    if (!processSection) return;
+
+    if (!('IntersectionObserver' in window)) {
+        processSection.classList.add('is-visible');
+        return;
+    }
+
+    const processObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                processSection.classList.add('is-visible');
+                observer.unobserve(processSection);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    processObserver.observe(processSection);
+});
+

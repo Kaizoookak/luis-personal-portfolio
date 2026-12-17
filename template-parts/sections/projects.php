@@ -1,4 +1,4 @@
-﻿
+
 <section class="projects-section section-padding" id="projects">
     <div class="container">
 
@@ -81,8 +81,7 @@
 
                     <img
                         class="project-thumbnail"
-                        src="<?php echo esc_url(get_theme_file_uri('/assets/images/projects/smart-pechay/smart-pechay-preview.jpg')); ?>"
-                        alt="Smart Pechay IoT project prototype"
+                        src="<?php echo esc_url(get_theme_file_uri('/assets/images/projects/smart-pechay/smart-pechay-preview.webp')); ?>"                        alt="Smart Pechay IoT project prototype"
                         loading="lazy"
                     >
 
@@ -142,7 +141,7 @@
 
                     <img
                         class="project-thumbnail"
-                        src="<?php echo esc_url(get_theme_file_uri('/assets/images/projects/tech-titans/techtitans-preview.png')); ?>"
+                        src="<?php echo esc_url(get_theme_file_uri('/assets/images/projects/tech-titans/techtitans-preview.webp')); ?>"
                         alt="Tech Titans collaborative portfolio website"
                         loading="lazy"
                     >
@@ -210,8 +209,7 @@
                     <div class="graphic-thumbnail-grid">
 
                         <img
-                            src="<?php echo esc_url(get_theme_file_uri('/assets/images/projects/graphic-design/poster-01.jpg')); ?>"
-                            alt="ROTC Araw ng Kagitingan poster"
+                            src="<?php echo esc_url(get_theme_file_uri('/assets/images/projects/graphic-design/poster-01.webp')); ?>"                            alt="ROTC Araw ng Kagitingan poster"
                             loading="lazy"
                         >
 

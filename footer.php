@@ -1,4 +1,4 @@
-﻿
+
 <footer class="site-footer">
     <div class="container">
 
@@ -7,7 +7,7 @@
                class="site-logo"
                aria-label="Luis Karl Consolacion - Home">
                 <img
-                    src="<?php echo esc_url(get_theme_file_uri('/assets/images/branding/LKC.png')); ?>"
+                    src="<?php echo esc_url(get_theme_file_uri('/assets/images/branding/LKC.webp')); ?>"
                     alt="LKC - Luis Karl Consolacion"
                     class="site-logo-image"
                     width="64"
@@ -21,7 +21,7 @@
             </p>
 
             <a href="<?php echo esc_url(home_url('/#home')); ?>" class="back-to-top">
-                Back to top ↑
+                Back to top &uarr;
             </a>
         </div>
 

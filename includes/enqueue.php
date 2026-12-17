@@ -1,4 +1,4 @@
-﻿
+
 <?php
 /**
  * Load Theme CSS and JavaScript
@@ -18,7 +18,7 @@ function luis_portfolio_enqueue_assets() {
     // Google Fonts: Space Grotesk + DM Sans
     wp_enqueue_style(
         'luis-portfolio-fonts',
-        'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',
         array(),
         null
     );
@@ -58,6 +58,22 @@ wp_enqueue_style(
         get_theme_file_uri('/assets/css/animations.css'),
         array('luis-portfolio-main'),
         $theme_version
+    );
+
+    // Redesign layer (loads last)
+    wp_enqueue_style(
+        'luis-portfolio-redesign',
+        get_theme_file_uri('/assets/css/redesign.css'),
+        array('luis-portfolio-responsive', 'luis-portfolio-animations'),
+        filemtime(get_theme_file_path('/assets/css/redesign.css'))
+    );
+
+    wp_enqueue_script(
+        'luis-portfolio-hero-network',
+        get_theme_file_uri('/assets/js/hero-network.js'),
+        array(),
+        filemtime(get_theme_file_path('/assets/js/hero-network.js')),
+        true
     );
 
     // Navigation JavaScript

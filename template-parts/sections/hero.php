@@ -1,4 +1,4 @@
-﻿<section class="hero-section" id="home">
+<section class="hero-section" id="home">
     <div class="container hero-container">
 
         <div class="hero-content">
@@ -37,10 +37,16 @@
                 </a>
             </div>
 
+            <div class="hero-focus-tags">
+                <span>Web Development</span>
+                <span>IoT Projects</span>
+                <span>System Development</span>
+            </div>
+
             <div class="hero-socials">
                 <span>CONNECT WITH ME</span>
 
-                <a href="https://github.com/" target="_blank"
+                <a href="https://github.com/Kaizoookak" target="_blank"
                    rel="noopener noreferrer">GitHub ↗</a>
             </div>
 
@@ -56,7 +62,7 @@
             <div class="hero-portrait-frame">
                 <div class="portrait-image-wrap">
                     <img
-                        src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/profile-picture.png'); ?>"
+                        src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/profile-picture.webp'); ?>"
                         alt="Professional portrait of Luis Karl Consolacion"
                         class="hero-portrait-image"
                         fetchpriority="high"

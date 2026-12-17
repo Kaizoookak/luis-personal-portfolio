@@ -1,4 +1,4 @@
-﻿<section class="about-section section-padding" id="about">
+<section class="about-section section-padding" id="about">
     <div class="container">
 
         <div class="section-heading">

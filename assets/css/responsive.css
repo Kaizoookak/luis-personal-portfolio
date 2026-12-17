@@ -273,8 +273,26 @@
     /* SKILLS */
 
     .skills-grid {
-        grid-template-columns: 1fr;
-    }
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 2px 18px 16px 2px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.skills-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.skills-grid .skill-card {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
 
     .skill-card > p {
         min-height: auto;
@@ -532,8 +550,26 @@
 @media (max-width: 600px) {
 
     .projects-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 20px;
+        display: flex !important;
+        flex-wrap: nowrap;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 2px 18px 20px 2px;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .projects-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .projects-grid .project-card {
+        flex: 0 0 86%;
+        min-width: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
     }
 
     .project-card {
@@ -574,8 +610,30 @@
 @media (max-width: 1024px) {
 
     .beyond-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: 260px;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 14px;
+        grid-auto-rows: auto;
+        overflow-x: auto;
+        padding: 2px 18px 20px 2px;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .beyond-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .beyond-grid .beyond-card {
+        flex: 0 0 86%;
+        min-width: 0;
+        height: 260px;
+        grid-column: auto;
+        grid-row: auto;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
     }
 
     .beyond-card-large {
@@ -894,6 +952,301 @@
     .portrait-tech-two {
         top: 90px;
         right: 0;
+    }
+}
+
+
+/* =========================================
+   WHAT I BRING — RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 900px) {
+    .capabilities-grid {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 2px 18px 16px 2px;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .capabilities-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .capabilities-grid .capability-card {
+        flex: 0 0 86%;
+        min-width: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    .capability-card {
+        padding: 27px;
+    }
+}
+
+@media (max-width: 600px) {
+    .capabilities-grid {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 2px 18px 16px 2px;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .capabilities-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .capabilities-grid .capability-card {
+        flex: 0 0 86%;
+        min-width: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    .capability-card {
+        padding: 25px;
+    }
+
+    .capability-card-top {
+        margin-bottom: 21px;
+    }
+
+    .capability-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 17px;
+    }
+
+    .capability-card h3 {
+        font-size: 19px;
+    }
+
+    .capability-card > p {
+        min-height: auto;
+        font-size: 13px;
+    }
+
+    .capabilities-note {
+        align-items: flex-start;
+        padding: 0 8px;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+}
+
+
+/* =========================================
+   MY DEVELOPMENT PROCESS — RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .process-timeline {
+        max-width: 760px;
+        margin-top: 48px;
+    }
+
+    .process-card {
+        padding: 27px 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .process-timeline {
+        margin-top: 38px;
+        padding-left: 58px;
+    }
+
+    .process-timeline::before {
+        top: 25px;
+        bottom: 25px;
+        left: 19px;
+    }
+
+    .process-step {
+        margin-bottom: 25px;
+    }
+
+    .process-marker {
+        top: 20px;
+        left: -58px;
+        width: 40px;
+        height: 40px;
+        border-width: 2px;
+        box-shadow: 0 0 0 5px rgba(57, 135, 255, 0.07);
+    }
+
+    .process-marker span {
+        font-size: 13px;
+    }
+
+    .process-card {
+        padding: 23px 20px;
+        border-radius: 14px;
+    }
+
+    .process-step-label {
+        margin-bottom: 8px;
+        font-size: 10px;
+    }
+
+    .process-card h3 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .process-card p {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .process-step:hover .process-card {
+        transform: translateX(3px);
+    }
+
+    .process-step:hover .process-marker {
+        transform: scale(1.04);
+    }
+}
+
+@media (max-width: 380px) {
+    .process-timeline {
+        padding-left: 50px;
+    }
+
+    .process-timeline::before {
+        left: 16px;
+    }
+
+    .process-marker {
+        left: -50px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .process-marker span {
+        font-size: 11px;
+    }
+
+    .process-card {
+        padding: 20px 16px;
+    }
+}
+
+
+/* =========================================
+   DEVELOPMENT PROCESS — HORIZONTAL RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+    .process-timeline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .process-timeline::before {
+        display: none;
+    }
+
+    .process-card {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .process-timeline {
+        display: flex;
+        align-items: stretch;
+        gap: 14px;
+        width: 100%;
+        max-width: none;
+        margin-top: 38px;
+        padding: 0 4px 18px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(57, 135, 255, 0.5) transparent;
+    }
+
+    .process-timeline::-webkit-scrollbar {
+        height: 5px;
+    }
+
+    .process-timeline::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background: rgba(57, 135, 255, 0.5);
+    }
+
+    .process-timeline::before {
+        display: block;
+        top: 23px;
+        bottom: auto;
+        left: 28px;
+        right: 28px;
+        width: auto;
+        height: 2px;
+    }
+
+    .process-step {
+        flex: 0 0 230px;
+        width: 230px;
+        min-width: 230px;
+        align-items: center;
+        margin: 0;
+        scroll-snap-align: start;
+    }
+
+    .process-marker {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 16px;
+    }
+
+    .process-marker span {
+        font-size: 13px;
+    }
+
+    .process-card {
+        width: 100%;
+        min-height: 190px;
+        padding: 21px 18px;
+        border-radius: 14px;
+    }
+
+    .process-step-label {
+        font-size: 10px;
+    }
+
+    .process-card h3 {
+        font-size: 17px;
+    }
+
+    .process-card p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .process-step:hover .process-card {
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 380px) {
+    .process-step {
+        flex-basis: 210px;
+        width: 210px;
+        min-width: 210px;
     }
 }
 
