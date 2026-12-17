@@ -95,6 +95,17 @@ wp_enqueue_style(
             : $theme_version,
         true
     );
+
+    // Contact Form AJAX Configuration
+    wp_localize_script(
+        'luis-portfolio-main-js',
+        'luisContact',
+        array(
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce'   => wp_create_nonce('luis_contact_form')
+        )
+    );
 }
 
 add_action('wp_enqueue_scripts', 'luis_portfolio_enqueue_assets');
+

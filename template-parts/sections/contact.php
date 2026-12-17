@@ -18,17 +18,15 @@
                     Feel free to reach out through any of my contact platforms.
                 </p>
 
-                <a href="mailto:occ.consolacion.luiskarl@gmail.com"
-                   class="btn btn-primary">
-                    Send Me an Email <span>↗</span>
+                <button type="button" class="btn btn-primary" data-contact-open>
+                    Send Me an Email <span>&#8599;</span>
                 </a>
             </div>
 
             <div class="contact-details">
 
                 <!-- EMAIL -->
-                <a href="mailto:occ.consolacion.luiskarl@gmail.com"
-                   class="contact-detail-item">
+                <button type="button" class="contact-detail-item" data-contact-open>
                     <span class="contact-detail-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path d="M3 6.5L12 13L21 6.5M5 5H19C20.1 5 21 5.9 21 7V17C21 18.1 20.1 19 19 19H5C3.9 19 3 18.1 3 17V7C3 5.9 3.9 5 5 5Z"
@@ -41,8 +39,8 @@
                         <strong>Email Me</strong>
                         <span class="contact-description">Send me a message</span>
                     </span>
-                    <span class="contact-arrow">↗</span>
-                </a>
+                    <span class="contact-arrow">&#8599;</span>
+                </button>
 
                 <!-- GITHUB -->
                 <a href="https://github.com/Kaizoookak"
@@ -58,7 +56,7 @@
                         <strong>My Projects</strong>
                         <span class="contact-description">Explore my repositories</span>
                     </span>
-                    <span class="contact-arrow">↗</span>
+                    <span class="contact-arrow">&#8599;</span>
                 </a>
 
                 <!-- LINKEDIN -->
@@ -75,7 +73,7 @@
                         <strong>Professional Profile</strong>
                         <span class="contact-description">Let's connect professionally</span>
                     </span>
-                    <span class="contact-arrow">↗</span>
+                    <span class="contact-arrow">&#8599;</span>
                 </a>
 
                 <!-- FACEBOOK -->
@@ -92,7 +90,7 @@
                         <strong>My Facebook</strong>
                         <span class="contact-description">Connect with me</span>
                     </span>
-                    <span class="contact-arrow">↗</span>
+                    <span class="contact-arrow">&#8599;</span>
                 </a>
 
             </div>
@@ -102,5 +100,79 @@
         </div>
 
     </div>
+
+    <!-- CONTACT FORM MODAL -->
+    <div class="contact-modal" id="contact-modal" aria-hidden="true">
+        <div class="contact-modal-backdrop" data-contact-close></div>
+
+        <div class="contact-modal-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="contact-modal-title"
+             tabindex="-1">
+
+            <button type="button"
+                    class="contact-modal-close"
+                    data-contact-close
+                    aria-label="Close contact form">
+                &times;
+            </button>
+
+            <div class="contact-modal-header">
+                <span class="section-label">LET'S TALK</span>
+                <h2 id="contact-modal-title">Send Me a <span class="text-gradient">Message.</span></h2>
+                <p>Have a question or project in mind? I'd love to hear from you.</p>
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+                <div class="contact-form-row">
+                    <div class="contact-form-field">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" name="name"
+                               placeholder="Enter your full name"
+                               maxlength="100" autocomplete="name" required>
+                    </div>
+
+                    <div class="contact-form-field">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" name="email"
+                               placeholder="you@example.com"
+                               maxlength="254" autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="contact-form-field">
+                    <label for="contact-subject">Subject</label>
+                    <input type="text" id="contact-subject" name="subject"
+                           placeholder="What is this about?"
+                           maxlength="150" required>
+                </div>
+
+                <div class="contact-form-field">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message"
+                              rows="5" maxlength="5000"
+                              placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <div class="contact-form-honeypot" aria-hidden="true">
+                    <label for="contact-website">Leave this field empty</label>
+                    <input type="text" id="contact-website" name="website"
+                           tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="contact-form-status" id="contact-form-status"
+                     role="status" aria-live="polite"></div>
+
+                <button type="submit" class="btn btn-primary contact-form-submit">
+                    <span class="contact-submit-text">Send Message</span>
+                    <span aria-hidden="true">↗</span>
+                </button>
+            </form>
+        </div>
+    </div>
 </section>
+
+
 

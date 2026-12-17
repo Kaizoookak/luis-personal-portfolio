@@ -647,3 +647,158 @@ document.addEventListener('DOMContentLoaded', function () {
     processObserver.observe(processSection);
 });
 
+
+// =========================================
+// CONTACT FORM MODAL AND AJAX SUBMISSION
+// =========================================
+
+(function () {
+    const modal = document.getElementById('contact-modal');
+    const form = document.getElementById('contact-form');
+
+    if (!modal || !form || modal.dataset.initialized === 'true') {
+        return;
+    }
+
+    modal.dataset.initialized = 'true';
+
+    const openButtons = document.querySelectorAll('[data-contact-open]');
+    const closeButtons = modal.querySelectorAll('[data-contact-close]');
+    const status = document.getElementById('contact-form-status');
+    const submitButton = form.querySelector('button[type="submit"]');
+    const submitText = form.querySelector('.contact-submit-text');
+
+    let lastFocusedElement = null;
+
+    function openModal(trigger) {
+        lastFocusedElement = trigger;
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('contact-modal-open');
+
+        const firstInput = form.querySelector('input[name="name"]');
+
+        if (firstInput) {
+            firstInput.focus();
+        }
+    }
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('contact-modal-open');
+
+        if (lastFocusedElement) {
+            lastFocusedElement.focus();
+        }
+    }
+
+    function showStatus(message, type) {
+        status.textContent = message;
+        status.className = 'contact-form-status ' + type;
+    }
+
+    openButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            openModal(button);
+        });
+    });
+
+    closeButtons.forEach(function (button) {
+        button.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (!modal.classList.contains('is-open')) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            closeModal();
+            return;
+        }
+
+        if (event.key === 'Tab') {
+            const focusable = modal.querySelectorAll(
+                'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href]'
+            );
+
+            if (!focusable.length) {
+                return;
+            }
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        if (typeof luisContact === 'undefined' ||
+            !luisContact.ajaxUrl ||
+            !luisContact.nonce) {
+            showStatus(
+                'The contact form is not configured correctly. Please refresh the page and try again.',
+                'is-error'
+            );
+            return;
+        }
+
+        const formData = new FormData(form);
+        formData.append('action', 'luis_contact_submit');
+        formData.append('nonce', luisContact.nonce);
+
+        submitButton.disabled = true;
+        submitText.textContent = 'Sending...';
+        showStatus('Sending your message. Please wait...', '');
+
+        try {
+            const response = await fetch(luisContact.ajaxUrl, {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin'
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.data && result.data.message
+                        ? result.data.message
+                        : 'Your message could not be sent. Please try again.'
+                );
+            }
+
+            form.reset();
+
+            showStatus(
+                result.data.message || 'Your message has been sent successfully!',
+                'is-success'
+            );
+
+        } catch (error) {
+            showStatus(
+                error.message || 'A connection error occurred. Please try again.',
+                'is-error'
+            );
+        } finally {
+            submitButton.disabled = false;
+            submitText.textContent = 'Send Message';
+        }
+    });
+})();
